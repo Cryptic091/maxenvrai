@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Fonction helper pour vérifier si l'utilisateur est admin
+    // Lit le document utilisateur pour vérifier le rôle
+    function isAdmin() {
+      return request.auth != null && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'superadmin'];
+    }
+    
+    // Règles pour les statistiques
+    match /stats/{document} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin();
+    }
+    
+    // Règles pour le planning
+    match /schedule/{document} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin();
+    }
+    
+    // Règles pour les messages de contact
+    match /contacts/{document} {
+      allow read: if request.auth != null;
+      allow create: if true; // Permet à tout le monde de créer un message
+      allow update, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Règles pour les utilisateurs
+    match /users/{userId} {
+      // Lecture: son propre profil ou admin
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      // Création: son propre profil lors de l'inscription
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Modification: son propre profil ou admin
+      allow update: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      // Suppression: son propre compte ou admin
+      allow delete: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      
+      // Sous-collection messages (messages reçus de l'admin)
+      match /messages/{messageId} {
+        // Lecture: l'utilisateur peut lire ses propres messages
+        allow read: if request.auth != null && request.auth.uid == userId;
+        // Écriture: admin uniquement (pour envoyer des messages aux utilisateurs)
+        allow write: if isAdmin();
+      }
+    }
+    
+    // Règles pour les paramètres du site
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin();
+    }
+    
+    // Règles pour les rôles personnalisés
+    match /roles/{roleId} {
+      allow read: if request.auth != null; // Tous les utilisateurs authentifiés peuvent lire les rôles
+      allow write: if request.auth != null && isAdmin(); // Seuls les admins peuvent créer/modifier/supprimer
+    }
+    
+    // Règles pour les clips
+    match /clips/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Règles pour la communauté (supporters)
+    match /supporters/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Règles pour les actualités/news
+    match /news/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Règles pour les jeux
+    match /games/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Règles pour la galerie
+    match /gallery/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Règles pour les commandes
+    match /commands/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Règles pour les partenaires
+    match /partners/{document} {
+      allow read: if true; // Lecture publique
+      allow write: if request.auth != null && isAdmin(); // Écriture admin uniquement
+    }
+    
+    // Par défaut, refuser l'accès
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
