@@ -176,7 +176,7 @@ export default function AdminSettingsPage() {
                 <div className="flex items-center justify-between p-4 bg-primary-dark border border-primary-dark-gray rounded-lg">
                   <div>
                     <h3 className="font-medium text-white">Mode maintenance</h3>
-                    <p className="text-sm text-gray-400">Désactive l'accès public au site</p>
+                    <p className="text-sm text-gray-400">Désactive l&apos;accès public au site</p>
                   </div>
                   <button
                     onClick={() => handleChange('maintenanceMode', !settings.maintenanceMode)}
@@ -194,7 +194,7 @@ export default function AdminSettingsPage() {
                 <div className="flex items-center justify-between p-4 bg-primary-dark border border-primary-dark-gray rounded-lg">
                   <div>
                     <h3 className="font-medium text-white">Autoriser les inscriptions</h3>
-                    <p className="text-sm text-gray-400">Permet aux nouveaux utilisateurs de s'inscrire</p>
+                    <p className="text-sm text-gray-400">Permet aux nouveaux utilisateurs de s&apos;inscrire</p>
                   </div>
                   <button
                     onClick={() => handleChange('allowRegistrations', !settings.allowRegistrations)}

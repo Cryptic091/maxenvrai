@@ -182,7 +182,7 @@ export default function AboutPage() {
           transition={{ delay: 1.3 }}
           className="mt-16 bg-gradient-to-r from-primary-red/20 via-primary-blue/20 to-primary-orange/20 border-2 border-primary-blue/30 rounded-2xl p-10 text-center backdrop-blur-sm shadow-xl"
         >
-          <h3 className="text-white font-bold text-3xl mb-4">Rejoignez l'aventure !</h3>
+          <h3 className="text-white font-bold text-3xl mb-4">Rejoignez l&apos;aventure !</h3>
           <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
             Suivez les streams, participez à la communauté et partagez des moments inoubliables !
           </p>

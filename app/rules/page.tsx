@@ -236,7 +236,7 @@ export default function RulesPage() {
           </motion.div>
           <h3 className="text-white font-bold text-2xl mb-3">Ces règles sont là pour créer une expérience positive</h3>
           <p className="text-gray-300 text-lg mb-6">
-            En cas de doute, n'hésitez pas à contacter un modérateur ou utiliser le formulaire de contact.
+            En cas de doute, n&apos;hésitez pas à contacter un modérateur ou utiliser le formulaire de contact.
           </p>
           <motion.a
             href="/contact"

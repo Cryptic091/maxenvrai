@@ -238,7 +238,7 @@ export default function FAQPage() {
             <MessageSquare className="w-12 h-12 text-primary-orange" />
           </motion.div>
           <h3 className="text-white font-bold text-2xl mb-2">Vous ne trouvez pas votre réponse ?</h3>
-          <p className="text-gray-300 mb-6">N'hésitez pas à nous contacter directement</p>
+          <p className="text-gray-300 mb-6">N&apos;hésitez pas à nous contacter directement</p>
           <Link href="/contact">
             <motion.button
               whileHover={{ scale: 1.05 }}

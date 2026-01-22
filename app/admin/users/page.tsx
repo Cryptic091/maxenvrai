@@ -688,7 +688,7 @@ export default function AdminUsersPage() {
                     <AlertTriangle className="w-6 h-6 text-primary-red" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white">Supprimer l'utilisateur</h3>
+                    <h3 className="text-xl font-bold text-white">Supprimer l&apos;utilisateur</h3>
                     <p className="text-gray-400 text-sm">Cette action est irréversible</p>
                   </div>
                 </div>

@@ -192,7 +192,7 @@ export default function CommandsPage() {
               <Mail className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h3 className="text-white font-bold text-xl mb-2">Besoin d'une commande personnalisée ?</h3>
+              <h3 className="text-white font-bold text-xl mb-2">Besoin d&apos;une commande personnalisée ?</h3>
               <p className="text-gray-300 mb-6">
                 Contactez-moi directement via le formulaire de contact pour discuter de votre projet sur mesure.
               </p>

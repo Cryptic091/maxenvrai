@@ -273,7 +273,7 @@ export default function DashboardPage() {
                         value={editForm.displayName}
                         onChange={(e) => setEditForm({ ...editForm, displayName: e.target.value })}
                         className="text-2xl font-bold text-white bg-primary-dark border border-primary-blue/50 rounded-lg px-3 py-1 mb-2 focus:outline-none focus:ring-2 focus:ring-primary-blue"
-                        placeholder="Nom d'utilisateur"
+                        placeholder="Nom d&apos;utilisateur"
                       />
                     ) : (
                       <h2 className="text-2xl font-bold text-white">{profile.displayName || user.displayName || 'Utilisateur'}</h2>
@@ -437,7 +437,7 @@ export default function DashboardPage() {
               </div>
             </motion.div>
 
-            {/* Messages reçus de l'admin */}
+            {/* Messages reçus de l&apos;admin */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

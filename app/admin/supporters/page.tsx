@@ -159,7 +159,7 @@ export default function AdminSupportersPage() {
                     <h3 className="text-white font-bold text-lg mb-1">{supporter.name}</h3>
                     <div className="text-white/90 text-sm capitalize mb-3 font-medium">{supporter.tier}</div>
                     {supporter.amount && <div className="text-white text-xs mb-2">{supporter.amount}€</div>}
-                    {supporter.message && <p className="text-white/80 text-xs italic mb-4">"{supporter.message}"</p>}
+                    {supporter.message && <p className="text-white/80 text-xs italic mb-4">&quot;{supporter.message}&quot;</p>}
                     <div className="flex gap-2">
                       <button
                         onClick={() => { setEditingSupporter(supporter); setFormData({ name: supporter.name, tier: supporter.tier, amount: supporter.amount || 0, message: supporter.message || '' }); setShowModal(true) }}
